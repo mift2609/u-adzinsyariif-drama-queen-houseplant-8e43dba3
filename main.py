@@ -14,14 +14,24 @@ LINE = (
     "and named the cactus my next of kin."
 )
 
+# Competition gate: the entry line must be 1–140 characters.
+if not 1 <= len(LINE) <= 140:
+    raise SystemExit(
+        f"entry line must be 1-140 characters, got {len(LINE)}"
+    )
+
 
 def main() -> int:
     output_path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
     out_dir = os.path.dirname(output_path)
-    if out_dir:
-        os.makedirs(out_dir, exist_ok=True)
-    with open(output_path, "w", encoding="utf-8", newline="") as f:
-        f.write(LINE)
+    try:
+        if out_dir:
+            os.makedirs(out_dir, exist_ok=True)
+        with open(output_path, "w", encoding="utf-8", newline="") as f:
+            f.write(LINE)
+    except OSError as exc:
+        print(f"error: cannot write output to {output_path}: {exc}", file=sys.stderr)
+        return 1
     return 0
 
 
